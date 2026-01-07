@@ -6,6 +6,7 @@ import { useLoaderContext } from "../hook/loaderHook.js";
 
 import toast from "react-hot-toast";
 import { useErrorBoundary } from "react-error-boundary";
+import { useDataContext } from "../hook/dataHook.js";
 
 export default function UserDetail() {
   const { showBoundary } = useErrorBoundary();
@@ -13,21 +14,30 @@ export default function UserDetail() {
   const params = useParams();
   const [user, setUser] = useState({});
   const navigate = useNavigate();
+  const { data: contextData, setData: setContextData } = useDataContext();
   console.log(params.id);
 
   async function getUserDetail() {
-    try {
+    /*     try {
       setLoading(true);
       const response = await axiosinstance.get(`/users/${params.id}`);
+
       if (response.status !== 200) {
         throw new Error("User not found : error in userDetail component");
       }
       const data = response.data;
-      console.log(data);
+      // console.log(data);
       setUser(data);
       setLoading(false);
     } catch (err) {
       showBoundary(err);
+    } */
+
+    const user = contextData.find((item) => item.id === parseInt(params.id));
+    if (user) {
+      setUser(user);
+    } else {
+      throw new Error("User not found : error in userDetail component");
     }
   }
 
@@ -36,13 +46,17 @@ export default function UserDetail() {
   }, []);
 
   async function deleteUser(id) {
-    try {
+    /*     try {
       await axiosinstance.delete(`/users/${id}`);
       toast.success("User deleted successfully");
       navigate("/");
     } catch (err) {
       showBoundary(err);
-    }
+    } */
+    const filteredData = contextData.filter((item) => item.id !== id);
+    setContextData(filteredData);
+    toast.success("User deleted successfully");
+    navigate("/");
   }
 
   return (
@@ -67,7 +81,9 @@ export default function UserDetail() {
           <h1 className="mx-3 text-white font-semibold text-lg">{user.name}</h1>
         </div>
         <div className="py-4 px-6">
-          <h1 className="text-2xl font-semibold text-gray-800">{user.job}</h1>
+          <h1 className="text-2xl font-semibold text-gray-800">
+            {user.companyname || user.company?.name}
+          </h1>
 
           <div className="flex items-center mt-4 text-gray-700">
             <svg className="h-6 w-6 fill-current" viewBox="0 0 512 512">
@@ -117,7 +133,7 @@ export default function UserDetail() {
               />
             </svg>
 
-            <h1 className="px-2 text-sm">{user.createdAt?.split("T")[0]}</h1>
+            <h1 className="px-2 text-sm">{new Date().toLocaleString()}</h1>
           </div>
           <div className="flex items-center justify-between mt-4 text-gray-700">
             <button

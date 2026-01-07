@@ -3,6 +3,7 @@ import axiosinstance from "../axios.js";
 import { useNavigate } from "react-router-dom";
 import { useLoaderContext } from "../hook/loaderHook.js";
 import { useErrorBoundary } from "react-error-boundary";
+import { useDataContext } from "../hook/dataHook.js";
 
 export default function List() {
   const { showBoundary } = useErrorBoundary();
@@ -11,17 +12,25 @@ export default function List() {
   const [firstFive, setFirstFive] = useState([]);
   const [viewAll, setViewAll] = useState(false);
   const { setLoading } = useLoaderContext();
+  const { data: contextData, setData: setContextData } = useDataContext();
 
   useEffect(() => {
     async function fetchData() {
       try {
         setLoading(true);
 
-        const response = await axiosinstance.get("/users");
-        if (response.data) {
-          setData(response.data);
-          setFirstFive(response.data.slice(0, 5));
+        if (contextData.length !== 0) {
+          setData(contextData);
+          setFirstFive(contextData.slice(0, 5));
           setLoading(false);
+        } else {
+          const response = await axiosinstance.get("/users");
+          if (response.data) {
+            setData(response.data);
+            setFirstFive(response.data.slice(0, 5));
+            setLoading(false);
+            setContextData(response.data);
+          }
         }
       } catch (err) {
         showBoundary(err);
@@ -97,7 +106,7 @@ export default function List() {
                       </p>
                     </div>
                     <div className="inline-flex items-center text-base font-semibold text-gray-900 dark:text-white">
-                      {item.createdAt.split("T")[0]}
+                      {item.createdAt?.split("T")[0]}
                     </div>
                   </div>
                 </li>
@@ -121,7 +130,7 @@ export default function List() {
                       </p>
                     </div>
                     <div className="inline-flex items-center text-base font-semibold text-gray-900 dark:text-white">
-                      {item.createdAt.split("T")[0]}
+                      {item.createdAt?.split("T")[0]}
                     </div>
                   </div>
                 </li>

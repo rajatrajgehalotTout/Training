@@ -7,6 +7,7 @@ import Loader from "./component/loader.jsx";
 import { Toaster } from "react-hot-toast";
 import { ErrorBoundary } from "react-error-boundary";
 import Lightning from "./component/lightening.jsx";
+import DataContextProvider from "./context/DataContext.jsx";
 
 import ErrorFallback from "./component/errorFallback.jsx";
 
@@ -43,49 +44,57 @@ function App() {
   return (
     <ErrorBoundary FallbackComponent={ErrorFallback}>
       <LoaderContextProvider>
-        <div
-          style={{
-            position: "relative",
-            width: "100%",
-            minHeight: "100vh",
-            overflow: "hidden",
-          }}
-        >
-          {/* Lightning background */}
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              zIndex: 0,
-            }}
-          >
-            <Lightning hue={220} xOffset={0} speed={1} intensity={1} size={1} />
-          </div>
-
-          {/* App content */}
+        <DataContextProvider>
           <div
             style={{
               position: "relative",
-              zIndex: 1,
+              width: "100%",
+              minHeight: "100vh",
+              overflow: "hidden",
             }}
           >
-            <Toaster />
-            <Loader />
-            <Routes>
-              <Route path="/" element={<List />} />
-              <Route path="/users/:id" element={<UserDetail />} />
-              <Route
-                path="/users/edit/:id"
-                element={<Create btnText="update" method="put" />}
+            {/* Lightning background */}
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                zIndex: 0,
+              }}
+            >
+              <Lightning
+                hue={220}
+                xOffset={0}
+                speed={1}
+                intensity={1}
+                size={1}
               />
-              <Route
-                path="/create"
-                element={<Create btnText="create" method="post" />}
-              />
-              <Route path="*" element={<h1>404 Not Found</h1>} />
-            </Routes>
+            </div>
+
+            {/* App content */}
+            <div
+              style={{
+                position: "relative",
+                zIndex: 1,
+              }}
+            >
+              <Toaster />
+              <Loader />
+              <Routes>
+                <Route path="/" element={<List />} />
+                <Route path="/users/:id" element={<UserDetail />} />
+                <Route
+                  path="/users/edit/:id"
+                  element={<Create btnText="update" method="put" />}
+                />
+                <Route
+                  path="/create"
+                  element={<Create btnText="create" method="post" />}
+                />
+                <Route path="*" element={<h1>404 Not Found</h1>} />
+              </Routes>
+            </div>
           </div>
-        </div>
+        </DataContextProvider>
       </LoaderContextProvider>
     </ErrorBoundary>
   );

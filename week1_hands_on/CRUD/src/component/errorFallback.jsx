@@ -9,7 +9,7 @@ function ErrorFallback({ error, resetErrorBoundary }) {
       </div>
       {error.message}
       <button
-        class="inline-block px-7 py-1.5 overflow-hidden text-sm font-semibold transition-transform rounded-full group text text-white-700/70 bg-red-300/30 hover:bg-red-500/70 hover:text-white mt-4 cursor-pointer"
+        className="inline-block px-7 py-1.5 overflow-hidden text-sm font-semibold transition-transform rounded-full group text text-white-700/70 bg-red-300/30 hover:bg-red-500/70 hover:text-white mt-4 cursor-pointer"
         onClick={resetErrorBoundary}
       >
         <span
