@@ -8,7 +8,6 @@ import { Toaster } from "react-hot-toast";
 import { ErrorBoundary } from "react-error-boundary";
 import Lightning from "./component/lightening.jsx";
 import DataContextProvider from "./context/DataContext.jsx";
-
 import ErrorFallback from "./component/errorFallback.jsx";
 
 /* function App() {
