@@ -1,10 +1,16 @@
 import { useParams } from "react-router-dom";
 import axiosInstance from "../axios.js";
 import { useEffect, useState } from "react";
-
+import React from "react";
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import customIcon from "../leafletfix.js";
+import Map from "../components/Map.jsx";
 export default function Details() {
   const { slug } = useParams();
   const [hotelData, setHotelData] = useState(null);
+  const [longitude, latitude] =
+    hotelData?.location.coordinates.coordinates || [];
+  const position = [latitude, longitude];
 
   const renderStars = (rating) => {
     return (
@@ -128,7 +134,24 @@ export default function Details() {
             </ul>
           </div>
           {/*  map */}
-          <div></div>
+          {/* <div className="w-full h-[400px] rounded-xl overflow-hidden shadow-lg border border-gray-200">
+            <MapContainer
+              center={position}
+              zoom={13}
+              scrollWheelZoom={true}
+              className="h-full w-full z-0"
+            >
+              <TileLayer
+                attribution="&copy; OpenStreetMap contributors"
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              />
+
+              <Marker position={position} icon={customIcon}>
+                <Popup>Delhi, India 🇮🇳</Popup>
+              </Marker>
+            </MapContainer>
+          </div> */}
+          <Map coordinates={position} />
         </div>
       </div>
     );
