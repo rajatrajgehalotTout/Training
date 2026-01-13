@@ -1,7 +1,10 @@
 import { useForm } from "react-hook-form";
 import axiosInstance from "../axios.js";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 export default function Signup() {
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -23,9 +26,15 @@ export default function Signup() {
     });
     console.log(data);
     console.log(formData);
-    await axiosInstance.post("/users/signup", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    });
+    try {
+      await axiosInstance.post("/users/signup", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+      toast.success("Signup successful 🎉");
+      navigate("/login");
+    } catch (error) {
+      toast.error("Signup failed. Please check your credentials.");
+    }
   };
 
   return (

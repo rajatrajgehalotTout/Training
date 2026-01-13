@@ -1,8 +1,12 @@
 import { useForm } from "react-hook-form";
 import axiosInstance from "../axios.js";
 import { Link } from "react-router-dom";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
+  const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
@@ -10,9 +14,17 @@ export default function Login() {
   } = useForm();
 
   async function onSubmit(data) {
-    console.log(data);
-    const token = await axiosInstance.post("/users/login", data);
-    console.log(token);
+    try {
+      console.log(data);
+      const token = await axiosInstance.post("/users/login", data);
+      if (token.status === 200) {
+        toast.success("Login successful 🎉");
+      }
+      console.log(token);
+      navigate("/");
+    } catch (error) {
+      toast.error("Login failed. Please check your credentials.");
+    }
   }
 
   return (

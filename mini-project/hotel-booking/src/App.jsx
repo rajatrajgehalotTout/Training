@@ -6,9 +6,11 @@ import Home from "./pages/Home";
 import Login from "./components/LoginPage";
 import { Routes, Route } from "react-router-dom";
 import Details from "./pages/Details.jsx";
+import { Toaster } from "react-hot-toast";
 function App() {
   return (
     <>
+      <Toaster position="top-right" reverseOrder={false} />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
