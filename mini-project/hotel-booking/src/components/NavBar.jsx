@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-
+import { useUser } from "../hooks/userHook.js";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const { user, logout } = useUser();
+  console.log(user?.email);
+  console.log(user);
   return (
     <nav className="w-full bg-[rgb(160,241,189)]">
       <div className="flex items-center justify-between px-6 py-5 md:justify-evenly">
@@ -25,12 +28,27 @@ export default function Navbar() {
         {/* Desktop Actions */}
         <div className="hidden md:flex gap-x-5 items-center">
           <p>🔍</p>
-          <Link
+          {/*  <Link
             to={"/login"}
             className="px-4 py-1 rounded-full bg-[rgb(46,79,33)] text-white cursor-pointer"
           >
             Login
-          </Link>
+          </Link> */}
+          {user?.email ? (
+            <button
+              onClick={logout}
+              className="px-4 py-1 rounded-full bg-[rgb(46,79,33)] text-white cursor-pointer"
+            >
+              Logout
+            </button>
+          ) : (
+            <Link
+              to="/login"
+              className="px-4 py-1 rounded-full bg-[rgb(46,79,33)] text-white cursor-pointer"
+            >
+              Login
+            </Link>
+          )}
         </div>
 
         {/* Mobile Menu Button */}
@@ -50,7 +68,7 @@ export default function Navbar() {
           <div className="flex gap-4 items-center">
             <p>🔍</p>
             <button className="px-4 py-1 rounded-3xl bg-[rgb(46,79,33)] text-white">
-              Login
+              {user?.email ? logout : "Login"}
             </button>
           </div>
         </div>

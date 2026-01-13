@@ -7,18 +7,43 @@ import Login from "./components/LoginPage";
 import { Routes, Route } from "react-router-dom";
 import Details from "./pages/Details.jsx";
 import { Toaster } from "react-hot-toast";
+import UserContextProvider from "./contexts/userContext.jsx";
+import ProtectedRoute from "./routes/ProtectedRoute.jsx";
 function App() {
   return (
     <>
       <Toaster position="top-right" reverseOrder={false} />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/hotels/details/:slug" element={<Details />} />
-        <Route path="/appartments/details/:slug" element={<Details />} />
-        <Route path="/villas/details/:slug" element={<Details />} />
-      </Routes>
+      <UserContextProvider>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route
+            path="/hotels/details/:slug"
+            element={
+              <ProtectedRoute roles={["user"]}>
+                <Details />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/appartments/details/:slug"
+            element={
+              <ProtectedRoute roles={["user"]}>
+                <Details />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/villas/details/:slug"
+            element={
+              <ProtectedRoute roles={["user"]}>
+                <Details />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </UserContextProvider>
     </>
   );
 }

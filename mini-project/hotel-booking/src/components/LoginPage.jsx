@@ -3,9 +3,11 @@ import axiosInstance from "../axios.js";
 import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
+import { useUser } from "../hooks/userHook.js";
 
 export default function Login() {
   const navigate = useNavigate();
+  const { login } = useUser();
 
   const {
     register,
@@ -20,6 +22,7 @@ export default function Login() {
       if (token.status === 200) {
         toast.success("Login successful 🎉");
       }
+      login(token.data.data.user);
       console.log(token);
       navigate("/");
     } catch (error) {
