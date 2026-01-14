@@ -9,40 +9,43 @@ import Details from "./pages/Details.jsx";
 import { Toaster } from "react-hot-toast";
 import UserContextProvider from "./contexts/userContext.jsx";
 import ProtectedRoute from "./routes/ProtectedRoute.jsx";
+import InputDataContextProvider from "./contexts/inputDataContext.jsx";
 function App() {
   return (
     <>
       <Toaster position="top-right" reverseOrder={false} />
       <UserContextProvider>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route
-            path="/hotels/details/:slug"
-            element={
-              <ProtectedRoute roles={["user"]}>
-                <Details />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/appartments/details/:slug"
-            element={
-              <ProtectedRoute roles={["user"]}>
-                <Details />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/villas/details/:slug"
-            element={
-              <ProtectedRoute roles={["user"]}>
-                <Details />
-              </ProtectedRoute>
-            }
-          />
-        </Routes>
+        <InputDataContextProvider>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route
+              path="/hotels/details/:slug"
+              element={
+                <ProtectedRoute roles={["user"]}>
+                  <Details />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/appartments/details/:slug"
+              element={
+                <ProtectedRoute roles={["user"]}>
+                  <Details />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/villas/details/:slug"
+              element={
+                <ProtectedRoute roles={["user"]}>
+                  <Details />
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+        </InputDataContextProvider>
       </UserContextProvider>
     </>
   );

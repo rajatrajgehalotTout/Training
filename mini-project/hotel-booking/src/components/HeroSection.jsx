@@ -1,10 +1,23 @@
 import { useForm } from "react-hook-form";
+import axiosInstance from "../axios.js";
+import { useInputData } from "../hooks/inputDataHook.js";
 
 export default function HeroSection() {
-  const { register } = useForm();
+  const { register, handleSubmit } = useForm();
+  const { setInputData } = useInputData();
+
+  async function onSubmit(data) {
+    console.log(data);
+    setInputData(data);
+    const response = await axiosInstance.get(
+      `/hotels/search?destination=${data.destination}`
+    );
+    console.log(response.data);
+  }
+
   return (
     <div className="flex-1 min-h-[calc(100vh-64px)] bg-[rgb(160,241,189)] flex justify-center items-center text-[rgb(46,79,33)] ">
-      <form>
+      <form onSubmit={handleSubmit(onSubmit)}>
         <div className="flex gap-x-4 rounded-full bg-[rgb(210,248,220)] p-4">
           <input
             type="text"
@@ -30,6 +43,7 @@ export default function HeroSection() {
           <input
             type="number"
             placeholder="number of guests"
+            {...register("guests", { min: 1, max: 20 })}
             className="h-10 px-4 rounded-full border border-[rgb(46,79,33)] bg-white text-[rgb(46,79,33)] placeholder-gray-500 focus:outline-none"
           />
           <button className="px-4 py-1 rounded-full bg-[rgb(46,79,33)] text-white cursor-pointer">
