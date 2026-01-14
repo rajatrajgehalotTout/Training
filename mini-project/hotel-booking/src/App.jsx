@@ -10,6 +10,7 @@ import { Toaster } from "react-hot-toast";
 import UserContextProvider from "./contexts/userContext.jsx";
 import ProtectedRoute from "./routes/ProtectedRoute.jsx";
 import InputDataContextProvider from "./contexts/inputDataContext.jsx";
+import BookingForm from "./pages/BookingForm.jsx";
 function App() {
   return (
     <>
@@ -41,6 +42,14 @@ function App() {
               element={
                 <ProtectedRoute roles={["user"]}>
                   <Details />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/booking/:slug"
+              element={
+                <ProtectedRoute roles={["user"]}>
+                  <BookingForm />
                 </ProtectedRoute>
               }
             />
